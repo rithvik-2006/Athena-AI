@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { fetchFromSearxNGInstance } from '@/lib/search/searxng';
+import { fetchFromSearxNGInstance, SearchResult } from '@/lib/search/searxng';
 
 const FALLBACK_PUBLIC_ENGINES = [
   'https://searx.be',
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     const primaryUrl = process.env.SEARXNG_URL;
     const targetsToTry = primaryUrl ? [primaryUrl, ...FALLBACK_PUBLIC_ENGINES] : FALLBACK_PUBLIC_ENGINES;
 
-    let searchResults = [];
+    let searchResults: SearchResult[] = [];
     let isSuccessful = false;
     let errorsCollected: string[] = [];
 

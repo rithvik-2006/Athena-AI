@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Athena AI
 
-## Getting Started
+Athena AI is an advanced, multi-agent research system built with Next.js and the Vercel AI SDK. It leverages a structured agentic architecture—featuring a Planner Agent and Worker Agents—to orchestrate comprehensive research tasks. The platform integrates seamlessly with the NVIDIA NIM API for high-performance AI inference and uses SearxNG for real-time external data retrieval.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Multi-Agent Architecture**: Intelligent task orchestration using specialized Planner and Worker agents.
+- **High-Performance AI**: Powered by NVIDIA NIM API for ultra-fast, low-latency AI responses.
+- **Real-Time Research**: Integration with SearxNG to gather the latest information from the web.
+- **Premium UI/UX**: An Apple-inspired, sleek interface built with Framer Motion, Tailwind CSS, and Lucide React.
+- **Robust State Management**: Utilizes Zustand for predictable and scalable frontend state management.
+- **Type-Safe & Structured**: End-to-end type safety using TypeScript and Zod for schema validation.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework**: [Next.js](https://nextjs.org/) (App Router)
+- **Frontend**: React 19, Tailwind CSS, Framer Motion
+- **AI & ML**: [Vercel AI SDK](https://sdk.vercel.ai/docs), NVIDIA NIM API
+- **State Management**: [Zustand](https://zustand-demo.pmnd.rs/)
+- **Validation**: [Zod](https://zod.dev/)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📦 Getting Started
 
-## Learn More
+### Prerequisites
 
-To learn more about Next.js, take a look at the following resources:
+- Node.js (v18 or higher)
+- npm, pnpm, or yarn
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Installation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/yourusername/athena-ai.git
+   cd athena-ai
+   ```
 
-## Deploy on Vercel
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Environment Setup:**
+   Create a `.env` file in the root of your project and configure the required API keys (e.g., NVIDIA NIM API, SearxNG endpoints).
+   ```env
+   NVIDIA_API_KEY=your_nvidia_api_key_here
+   SEARXNG_URL=your_searxng_url_here
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+5. **Open the application:**
+   Navigate to [http://localhost:3000](http://localhost:3000) in your browser.
+
+## 📁 Project Structure
+
+- `/app` - Next.js App Router pages and API routes (e.g., `/api/research/plan`).
+- `/components` - Reusable UI components.
+- `/store` - Zustand state management files.
+- `/lib` - Utility functions and shared logic.
+- `/public` - Static assets, including the Athena AI logo.
+
+## 📄 License
+
+This project is licensed under the MIT License.

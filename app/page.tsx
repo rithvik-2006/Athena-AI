@@ -5,6 +5,7 @@ import { useResearchStore } from "@/store/useResearchStore";
 import { useResearchAgent } from "@/hooks/useResearchAgent";
 import { ProgressLogs } from "@/components/ProgressLogs";
 import { ReportViewer } from "@/components/ReportViewer";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -47,16 +48,25 @@ export default function Home() {
             >
               {/* Title */}
               <motion.div
-                className="text-center space-y-5"
+                className="text-center space-y-5 flex flex-col items-center"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               >
+                <Image
+                  src="/logo.svg"
+                  alt="Athena AI Logo"
+                  width={484}
+                  height={434}
+                  style={{ width: '160px', height: 'auto', mixBlendMode: 'screen' }}
+                  className="mb-2 rounded-2xl"
+                  priority
+                />
                 <h1
                   className="text-[clamp(2.5rem,6vw,4.5rem)] font-bold tracking-tighter leading-[1.05]"
                   style={{ color: "var(--white)" }}
                 >
-                  Agentic Deep Research
+                  Athena AI
                 </h1>
                 <p
                   className="text-base leading-relaxed max-w-[560px] mx-auto"
@@ -122,38 +132,27 @@ export default function Home() {
                       border: "1px solid var(--surface-border)",
                     }}
                   >
-                    {/* Active indicator */}
-                    <motion.div
-                      className="absolute top-1 bottom-1 rounded-full"
-                      style={{ background: "var(--white)" }}
-                      layout
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      initial={false}
-                      animate={{
-                        left: depth === "Quick Answer" ? 4 : "50%",
-                        right: depth === "Quick Answer" ? "50%" : 4,
-                      }}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setDepth("Quick Answer")}
-                      className="relative z-10 px-5 py-1.5 text-sm font-medium rounded-full transition-colors duration-200"
-                      style={{
-                        color: depth === "Quick Answer" ? "var(--black)" : "var(--muted)",
-                      }}
-                    >
-                      Quick Answer
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setDepth("Deep Research")}
-                      className="relative z-10 px-5 py-1.5 text-sm font-medium rounded-full transition-colors duration-200"
-                      style={{
-                        color: depth === "Deep Research" ? "var(--black)" : "var(--muted)",
-                      }}
-                    >
-                      Deep Research
-                    </button>
+                    {['Quick Answer', 'Deep Research'].map((option) => (
+                      <button
+                        key={option}
+                        type="button"
+                        onClick={() => setDepth(option)}
+                        className="relative flex items-center justify-center px-5 py-1.5 text-sm font-medium rounded-full transition-colors duration-200"
+                        style={{
+                          color: depth === option ? "var(--black)" : "var(--muted)",
+                        }}
+                      >
+                        {depth === option && (
+                          <motion.div
+                            layoutId="active-pill"
+                            className="absolute inset-0 rounded-full"
+                            style={{ background: "var(--white)" }}
+                            transition={{ type: "spring", stiffness: 450, damping: 40 }}
+                          />
+                        )}
+                        <span className="relative z-10">{option}</span>
+                      </button>
+                    ))}
                   </div>
                 </div>
               </motion.form>

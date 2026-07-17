@@ -5,7 +5,6 @@ import { NextResponse } from 'next/server';
 const nvidia = createOpenAI({
   baseURL: 'https://integrate.api.nvidia.com/v1',
   apiKey: process.env.NVIDIA_API_KEY,
-  compatibility: 'compatible',
 });
 
 export async function POST(req: Request) {

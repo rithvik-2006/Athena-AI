@@ -6,7 +6,6 @@ import { NextResponse } from 'next/server';
 const nvidia = createOpenAI({
   baseURL: 'https://integrate.api.nvidia.com/v1',
   apiKey: process.env.NVIDIA_API_KEY,
-  compatibility: 'compatible',
 });
 
 export const ResearchPlanSchema = z.object({
@@ -22,7 +21,7 @@ export async function POST(req: Request) {
     const { prompt, depth = "Quick Answer" } = await req.json();
 
     const { object: researchPlan } = await generateObject({
-      model: nvidia.chat('meta/llama-3.3-70b-instruct'),
+      model: nvidia.chat('meta/llama-3.1-70b-instruct'),
       schema: ResearchPlanSchema,
       system: `You are an expert Research Planner Agent. Your goal is to evaluate the user's research prompt, determine missing contexts, and expand the single prompt into highly targeted search queries. 
       

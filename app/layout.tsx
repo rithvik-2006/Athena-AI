@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Athena AI",
   description: "Agentic Deep Research Engine — Plan, Search, Scrape, and Synthesize.",
+  icons: {
+    icon: "/logo.svg",
+  }
 };
 
 export default function RootLayout({
