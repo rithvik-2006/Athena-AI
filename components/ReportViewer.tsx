@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Download, FileText, Printer } from 'lucide-react';
 import { useResearchStore } from '@/store/useResearchStore';
+import { motion } from 'framer-motion';
 
 interface ReportViewerProps {
   streamedContent: string;
@@ -11,7 +12,7 @@ interface ReportViewerProps {
 
 export function ReportViewer({ streamedContent }: ReportViewerProps) {
   const { generatedDocument } = useResearchStore();
-  
+
   const contentToRender = generatedDocument || streamedContent;
 
   const handleDownload = () => {
@@ -30,45 +31,119 @@ export function ReportViewer({ streamedContent }: ReportViewerProps) {
   };
 
   return (
-    <div className="flex flex-col bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 h-full max-h-[800px] shadow-xl overflow-hidden print:border-none print:shadow-none print:max-h-none">
-      
-      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 p-4 bg-slate-50 dark:bg-slate-950 print:hidden">
-        <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-medium">
-          <FileText className="w-5 h-5 text-blue-500" />
-          Research Report
+    <div
+      className="flex flex-col h-full max-h-[calc(100vh-6rem)] overflow-hidden print-visible"
+      style={{
+        background: 'var(--off-black)',
+        border: '1px solid var(--surface-border)',
+        borderRadius: '24px',
+      }}
+    >
+      {/* Header */}
+      <div
+        className="flex items-center justify-between px-6 py-4 shrink-0 print-hidden"
+        style={{ borderBottom: '1px solid var(--surface-border)' }}
+      >
+        <div className="flex items-center gap-2">
+          <FileText className="w-4 h-4" style={{ color: 'var(--secondary-white)' }} />
+          <span
+            className="text-xs font-medium uppercase tracking-widest"
+            style={{ color: 'var(--secondary-white)' }}
+          >
+            Report
+          </span>
         </div>
-        
+
         <div className="flex gap-2">
-          <button 
+          {/* Download button — secondary outlined */}
+          <motion.button
             onClick={handleDownload}
             disabled={!contentToRender}
-            className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors disabled:opacity-50"
+            whileTap={{ scale: 0.96 }}
+            className="flex items-center gap-2 h-9 px-4 text-[13px] font-medium rounded-full transition-all duration-150 disabled:opacity-30"
+            style={{
+              color: 'var(--white)',
+              border: '1px solid var(--surface-border)',
+              background: 'transparent',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = 'var(--surface-border-hover)';
+              e.currentTarget.style.boxShadow = '0 2px 12px rgba(0,0,0,0.3)';
+              e.currentTarget.style.transform = 'translateY(-1px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = 'var(--surface-border)';
+              e.currentTarget.style.boxShadow = 'none';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-3.5 h-3.5" />
             Markdown
-          </button>
-          <button 
+          </motion.button>
+
+          {/* Export PDF — primary white */}
+          <motion.button
             onClick={handlePrint}
             disabled={!contentToRender}
-            className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors disabled:opacity-50"
+            whileTap={{ scale: 0.96 }}
+            className="flex items-center gap-2 h-9 px-4 text-[13px] font-medium rounded-full transition-all duration-150 disabled:opacity-30"
+            style={{
+              background: 'var(--white)',
+              color: 'var(--black)',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.boxShadow = '0 2px 16px rgba(255,255,255,0.1)';
+              e.currentTarget.style.transform = 'translateY(-1px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.boxShadow = 'none';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
           >
-            <Printer className="w-4 h-4" />
+            <Printer className="w-3.5 h-3.5" />
             Export PDF
-          </button>
+          </motion.button>
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-6 md:p-8 print:p-0 print:overflow-visible relative">
+      {/* Content */}
+      <div className="flex-1 overflow-y-auto px-6 md:px-10 py-8 print-visible">
         {contentToRender ? (
-          <article className="prose prose-slate dark:prose-invert prose-blue max-w-none prose-a:text-blue-500 hover:prose-a:text-blue-600 prose-headings:font-bold">
+          <motion.article
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4 }}
+            className="prose prose-invert max-w-[800px] mx-auto prose-headings:font-bold prose-headings:tracking-tight prose-h1:text-3xl prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-p:leading-[1.8] prose-li:leading-[1.8]"
+          >
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
               {contentToRender}
             </ReactMarkdown>
-          </article>
+          </motion.article>
         ) : (
-          <div className="h-full flex flex-col items-center justify-center text-slate-400 space-y-4">
-            <div className="w-12 h-12 rounded-full border-4 border-slate-200 dark:border-slate-800 border-t-blue-500 animate-spin" />
-            <p className="animate-pulse">Synthesizer is generating report...</p>
+          <div className="h-full flex flex-col items-center justify-center gap-4">
+            {/* Elegant pulsing dots loader */}
+            <div className="flex items-center gap-1.5">
+              {[0, 1, 2].map((i) => (
+                <motion.div
+                  key={i}
+                  className="w-1.5 h-1.5 rounded-full"
+                  style={{ background: 'var(--secondary-white)' }}
+                  animate={{
+                    opacity: [0.2, 1, 0.2],
+                    scale: [0.8, 1, 0.8],
+                  }}
+                  transition={{
+                    duration: 1.4,
+                    repeat: Infinity,
+                    delay: i * 0.2,
+                    ease: "easeInOut",
+                  }}
+                />
+              ))}
+            </div>
+            <p className="text-sm" style={{ color: 'var(--muted)' }}>
+              Generating report…
+            </p>
           </div>
         )}
       </div>

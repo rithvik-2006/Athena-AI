@@ -1,8 +1,21 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+/* ─── Athena AI Design System ─── */
+/* Monochrome palette inspired by Apple Intelligence / Linear / Vercel */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --black: #000000;
+  --off-black: #0B0B0B;
+  --dark-gray: #151515;
+  --border-gray: #262626;
+  --white: #FFFFFF;
+  --secondary-white: #B8B8B8;
+  --muted: #666666;
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --surface-border-hover: rgba(255, 255, 255, 0.14);
+  --background: #000000;
+  --foreground: #FFFFFF;
 }
 
 @theme inline {
@@ -12,15 +25,162 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base ─── */
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ─── Subtle noise texture overlay ─── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ─── Scrollbars ─── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ─── Focus Ring ─── */
+*:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.2);
+  outline-offset: 2px;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+}
+
+/* ─── Typography / Prose Overrides ─── */
+.prose {
+  --tw-prose-body: var(--secondary-white);
+  --tw-prose-headings: var(--white);
+  --tw-prose-lead: var(--secondary-white);
+  --tw-prose-links: var(--white);
+  --tw-prose-bold: var(--white);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-hr: var(--border-gray);
+  --tw-prose-quotes: var(--secondary-white);
+  --tw-prose-quote-borders: var(--border-gray);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--white);
+  --tw-prose-pre-code: var(--secondary-white);
+  --tw-prose-pre-bg: var(--dark-gray);
+  --tw-prose-th-borders: var(--border-gray);
+  --tw-prose-td-borders: rgba(255, 255, 255, 0.06);
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  transition: text-decoration-color 0.15s ease;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--white);
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--border-gray);
+  font-style: normal;
+  color: var(--secondary-white);
+}
+
+.prose pre {
+  background: var(--dark-gray);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+}
+
+.prose code {
+  font-weight: 500;
+}
+
+.prose code::before,
+.prose code::after {
+  content: none;
+}
+
+.prose table {
+  font-size: 0.875rem;
+}
+
+.prose thead th {
+  font-weight: 600;
+  color: var(--white);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.prose img {
+  border-radius: 16px;
+}
+
+/* ─── Print Styles ─── */
+@media print {
+  body::before {
+    display: none;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+
+  .print-visible {
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+  }
+
+  .prose {
+    --tw-prose-body: #1a1a1a;
+    --tw-prose-headings: #000000;
+    --tw-prose-links: #000000;
+    --tw-prose-bold: #000000;
+    color: #1a1a1a;
+  }
 }
